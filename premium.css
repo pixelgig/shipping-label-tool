@@ -2,12 +2,25 @@
 :root {
   --nividhi-brand: "NIVIDHI";
   --nividhi-url: "https://nividhi.in";
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
 }
 
 /* Prefer :focus-visible with offset so pointer clicks do not leave sticky focus rings */
 :where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Ensure interactive controls meet minimum target sizing without clipping */
+:where(button, [role="button"], input[type="checkbox"], input[type="radio"], select) {
+  min-height: 24px;
 }
 
 /* Visually hidden helper keeping focusable/skip targets reachable when focused */
@@ -28,6 +41,17 @@
 .deferred-variant-grid {
   content-visibility: auto;
   contain-intrinsic-size: auto 24rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @media print {
