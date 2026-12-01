@@ -4,21 +4,30 @@
   --nividhi-url: "https://nividhi.in";
 }
 
-:focus-visible {
+/* Prefer :focus-visible with offset so pointer clicks do not leave sticky focus rings */
+:where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
 
-.sr-only {
+/* Visually hidden helper keeping focusable/skip targets reachable when focused */
+.sr-only:where(:not(:focus-within, :active)) {
   position: absolute;
   width: 1px;
   height: 1px;
   padding: 0;
   margin: -1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
+}
+
+/* Defer off-screen rendering cost on dense multi-label/variant grids with intrinsic placeholder */
+.deferred-label-grid,
+.deferred-variant-grid {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 24rem;
 }
 
 @media print {
@@ -29,6 +38,11 @@
   .controls,
   [data-no-print="true"] {
     display: none !important;
+  }
+
+  .deferred-label-grid,
+  .deferred-variant-grid {
+    content-visibility: visible;
   }
 
   body {
