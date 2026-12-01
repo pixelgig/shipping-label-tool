@@ -4,30 +4,29 @@
   --nividhi-url: "https://nividhi.in";
 }
 
-/* Prefer :focus-visible with offset so pointer clicks do not leave sticky focus rings */
-:where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+:where(a:any-link, button, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
 
-/* Visually hidden helper keeping focusable/skip targets reachable when focused */
+.visually-hidden:where(:not(:focus-within, :active)),
 .sr-only:where(:not(:focus-within, :active)) {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
 }
 
-/* Defer off-screen rendering cost on dense multi-label/variant grids with intrinsic placeholder */
-.deferred-label-grid,
-.deferred-variant-grid {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 24rem;
+@media (pointer: coarse) {
+  :where(a:any-link, button, input, select, textarea) {
+    min-block-size: 24px;
+    min-inline-size: 24px;
+  }
 }
 
 @media print {
@@ -38,11 +37,6 @@
   .controls,
   [data-no-print="true"] {
     display: none !important;
-  }
-
-  .deferred-label-grid,
-  .deferred-variant-grid {
-    content-visibility: visible;
   }
 
   body {
